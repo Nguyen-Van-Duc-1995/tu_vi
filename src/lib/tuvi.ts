@@ -112,8 +112,8 @@ export type Chart = {
   shiftedLateZi: boolean;
   lunar: LunarDate;
   birthYear: string;
-  menhChu: string; // Sao chủ Mệnh tra theo địa chi năm sinh âm lịch
-  thanChu: string; // Sao chủ Thân tra theo địa chi năm sinh âm lịch
+  menhChu: string; // Sao chủ Mệnh tra theo địa chi năm vận đang xem
+  thanChu: string; // Sao chủ Thân tra theo địa chi năm vận đang xem
   viewYear: string;
   gender: Gender;
   hour: string;
@@ -301,10 +301,10 @@ function placeFourteenStars(
     add(mod(thienPhu + offset), name, "main");
 }
 
-// Mệnh chủ và Thân chủ theo ĐỊA CHI NĂM SINH ÂM LỊCH (không phải năm xem).
+// Bảng sao chủ Mệnh và sao chủ Thân theo ĐỊA CHI (12 cung).
 // Bảng 12 chi theo thứ tự BRANCHES: Tý, Sửu, Dần, Mão, Thìn, Tỵ,
 // Ngọ, Mùi, Thân, Dậu, Tuất, Hợi.
-// Theo lối tra năm sinh, tham chiếu Số Tử Vi Kinh Nghiệm (Quản Xuân Thịnh).
+// Đối với phần thông tin năm vận, tra bảng bằng địa chi NĂM ĐANG XEM.
 // Một số trường phái tra Mệnh chủ theo chi CUNG Mệnh: đó là quy tắc khác.
 export const MENH_CHU_THEO_NAM_SINH: ReadonlyArray<string> = [
   "Tham Lang",
@@ -738,8 +738,8 @@ export function createTuViChart(input: BirthInput): Chart {
     shiftedLateZi,
     lunar,
     birthYear: canChiYear(lunar.year),
-    menhChu: MENH_CHU_THEO_NAM_SINH[branchOfYear],
-    thanChu: THAN_CHU_THEO_NAM_SINH[branchOfYear],
+    menhChu: MENH_CHU_THEO_NAM_SINH[branchOfViewYear],
+    thanChu: THAN_CHU_THEO_NAM_SINH[branchOfViewYear],
     viewYear: canChiYear(input.viewYear),
     gender: input.gender,
     hour: BRANCHES[hourIndex],

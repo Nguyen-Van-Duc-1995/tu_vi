@@ -1393,11 +1393,11 @@ export default function Home() {
                           value={chart.palaces[chart.than].house}
                         />
                         <CenterInfo
-                          title="Sao chủ Mệnh (năm sinh)"
+                          title="Sao chủ Mệnh (năm vận)"
                           value={chart.menhChu}
                         />
                         <CenterInfo
-                          title="Sao chủ Thân (năm sinh)"
+                          title="Sao chủ Thân (năm vận)"
                           value={chart.thanChu}
                         />
                         {chart.shiftedLateZi && (
