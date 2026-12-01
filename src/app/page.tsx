@@ -327,11 +327,27 @@ function PalaceCell({
           </div>
         )}
       </div>
-      <div className="palace-footer">
+      <div
+        className="palace-footer"
+        style={{ flexWrap: "nowrap", columnGap: "3px" }}
+      >
         <span>ĐẠI VẬN</span>
         <strong>
           {palace.daiHan?.from}–{palace.daiHan?.to} tuổi
         </strong>
+        <span
+          title={`Tháng vận ${palace.nguyetVan} âm lịch của năm đang xem`}
+          aria-label={`Tháng vận ${palace.nguyetVan}`}
+          style={{
+            marginLeft: "auto",
+            flexShrink: 0,
+            whiteSpace: "nowrap",
+            fontSize: "var(--type-meta)",
+            fontWeight: 800,
+          }}
+        >
+          Th.{palace.nguyetVan}
+        </span>
       </div>
     </section>
   );

@@ -91,6 +91,7 @@ export type Palace = {
   tuan: boolean;
   triet: boolean;
   daiHan: { from: number; to: number } | null;
+  nguyetVan: number; // Tháng âm lịch (1–12) của năm đang xem
 };
 export type BirthInput = {
   name: string;
@@ -443,6 +444,7 @@ export function createTuViChart(input: BirthInput): Chart {
     tuan: false,
     triet: false,
     daiHan: null,
+    nguyetVan: 0,
   }));
 
   const add = (branch: number, name: string, kind: StarKind): void => {
@@ -650,6 +652,16 @@ export function createTuViChart(input: BirthInput): Chart {
   const currentTieuHan = mod(
     tieuHanStart + Math.max(ageMu - 1, 0) * (input.gender === "male" ? 1 : -1),
   );
+
+  // Nguyệt vận của năm đang xem (lối khởi từ cung Tiểu vận).
+  // Tại Tiểu vận khởi tháng Giêng, đếm NGHỊCH đến tháng sinh âm lịch;
+  // từ cung đó khởi giờ Tý, đếm THUẬN đến giờ sinh để được tháng Giêng.
+  // Tháng 2–12 tiếp tục đi thuận, mỗi tháng một cung.
+  // effectiveMonth giữ nguyên quy ước tháng nhuận của ứng dụng.
+  const thangGieng = mod(currentTieuHan - (effectiveMonth - 1) + hourIndex);
+  for (let thang = 1; thang <= 12; thang++) {
+    palaces[mod(thangGieng + thang - 1)].nguyetVan = thang;
+  }
 
   // Tu hoa theo can nam sinh, dat cung sao goc dang dong.
   placeTuHoa(stemOfYear, palaces, add, "", "hoa");

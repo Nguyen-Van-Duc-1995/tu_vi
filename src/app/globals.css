@@ -563,12 +563,12 @@ select:focus-visible,
   --type-branch: 19px;
   --type-stem: 11px;
   --type-house: 12px;
-  --type-main: 17px;
-  --type-extra: 15px;
-  --type-annual: 11px;
-  --type-meta: 10px;
+  --type-main: 21px;
+  --type-extra: 17px;
+  --type-annual: 12px;
+  --type-meta: 11px;
   --type-center-name: 30px;
-  --type-center-label: 11px;
+  --type-center-label: 12px;
   --type-center-value: 13px;
   display: grid;
   position: relative;
