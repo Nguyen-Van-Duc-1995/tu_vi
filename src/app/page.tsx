@@ -1367,9 +1367,13 @@ export default function Home() {
                         <CenterInfo
                           title="Âm dương"
                           value={
-                            chart.reversed
-                              ? "Âm nam / Dương nữ · nghịch"
-                              : "Dương nam / Âm nữ · thuận"
+                            chart.gender === "male"
+                              ? chart.reversed
+                                ? "Âm nam"
+                                : "Dương nam"
+                              : chart.reversed
+                                ? "Dương nữ"
+                                : "Âm nữ"
                           }
                         />
                         <CenterInfo
