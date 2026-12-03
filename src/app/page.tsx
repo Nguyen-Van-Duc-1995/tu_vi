@@ -219,7 +219,14 @@ function StarGroup({
 }) {
   if (stars.length === 0) return null;
   return (
-    <div className={`star-group ${className}`}>
+    <div
+      className={`star-group ${className}`}
+      style={
+        className === "star-group--main"
+          ? { display: "flex", flexDirection: "column", flexWrap: "nowrap" }
+          : undefined
+      }
+    >
       {stars.map((star) => (
         <span
           className={`star star--${star.kind}`}

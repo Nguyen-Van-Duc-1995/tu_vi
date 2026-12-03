@@ -2022,3 +2022,14 @@ select:focus-visible,
     margin-right: auto;
   }
 }
+
+/* DESKTOP: enlarge Dai van hien tai and Tieu van nam xem tags equally. */
+@media screen and (min-width: 901px) {
+  .chart-grid .palace-tags .tag--current,
+  .chart-grid .palace-tags .tag--year {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+    padding: 5px 8px;
+  }
+}
