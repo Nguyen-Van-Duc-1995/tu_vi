@@ -1424,15 +1424,7 @@ export default function Home() {
                     className="typography-legend"
                     aria-label="Chú thích cỡ chữ sao"
                   >
-                    <span className="typography-legend__main">TỬ VI</span>
-                    <span>Chính tinh</span>
-                    <span>M: Miếu · V: Vượng · Đ: Đắc · B: Bình · H: Hãm</span>
-                    <span className="typography-legend__extra">Thiên Khôi</span>
-                    <span>Phụ tinh</span>
-                    <span className="typography-legend__annual">
-                      L. Thiên Mã
-                    </span>
-                    <span>Sao lưu</span>
+                    <span>M: Miếu - V: Vượng - Đ: Đắc - B: Bình - H: Hãm</span>
                   </div>
                   <div className="legend">
                     <span>

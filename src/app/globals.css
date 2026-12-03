@@ -1054,7 +1054,7 @@ select:focus-visible,
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 8px;
-  font-size: 10px;
+  font-size: 15px;
   color: #536256;
 }
 .typography-legend__main {
