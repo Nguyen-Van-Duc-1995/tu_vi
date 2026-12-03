@@ -1443,10 +1443,6 @@ export default function Home() {
                       <i className="legend-line legend-line--xung" /> Xung chiếu
                       (1 đường)
                     </span>
-                    <span>
-                      <i className="legend-dot legend-dot--annual" /> Sao lưu
-                      niên
-                    </span>
                   </div>
                 </div>
               </div>
