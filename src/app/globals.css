@@ -2023,10 +2023,22 @@ select:focus-visible,
   }
 }
 
-/* DESKTOP: enlarge Dai van hien tai and Tieu van nam xem tags equally. */
+/* Desktop: make Tuan, Triet, Dai van and Tieu van labels equally readable. */
 @media screen and (min-width: 901px) {
+  .chart-grid .palace-tags .tag--void,
   .chart-grid .palace-tags .tag--current,
   .chart-grid .palace-tags .tag--year {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.3;
+    padding: 5px 8px;
+  }
+}
+
+/* Desktop: same 16px size for 12 palace names and the Than badge. */
+@media screen and (min-width: 901px) {
+  .chart-grid .palace-heading__house > span:first-child,
+  .chart-grid .palace-heading__house .tag--than {
     font-size: 16px;
     font-weight: 800;
     line-height: 1.3;
