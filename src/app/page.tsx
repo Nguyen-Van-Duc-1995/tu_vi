@@ -1097,10 +1097,7 @@ export default function Home() {
         )}
         <div className="form-note">
           <Icon name="info" size={15} />
-          <span>
-            Giờ Tý: 23:00–00:59. Từ 23:00 tính ngày âm kế tiếp. Với tháng nhuận,
-            ngày 1–15 an như tháng chính, từ ngày 16 an theo tháng tiếp theo.
-          </span>
+          <span>Giờ Tý: 23:00–00:59. Từ 23:00 tính ngày âm kế tiếp.</span>
         </div>
       </section>
 
