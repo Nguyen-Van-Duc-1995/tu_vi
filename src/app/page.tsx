@@ -795,9 +795,9 @@ export default function Home() {
             branch,
             kind,
 
-            // Mobile: cùng xuất phát từ tâm cung đang chọn
-            x1: isMobile ? from.x : from.x + ux * trim,
-            y1: isMobile ? from.y : from.y + uy * trim,
+            // Desktop va mobile: ba duong hoi tu tai tam cung dang chon.
+            x1: from.x,
+            y1: from.y,
 
             // Giữ nguyên điểm đích
             x2: to.x - ux * trim,
