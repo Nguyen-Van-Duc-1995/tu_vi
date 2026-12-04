@@ -507,6 +507,12 @@ export function createTuViChart(input: BirthInput): Chart {
   add(4, "Thiên La", "bad");
   add(10, "Địa Võng", "bad");
 
+  // Thien Thuong - Thien Su an theo CUNG CHUC cua la so, khong theo dia chi co dinh.
+  // HOUSES: Menh = 0, No Boc = +5, Thien Di = +6, Tat Ach = +7.
+  // Hai sao kep hai ben cung Thien Di; khong phu thuoc nam xem van.
+  add(mod(menh + 5), "Thiên Thương", "bad"); // Cung Nô Bộc
+  add(mod(menh + 7), "Thiên Sứ", "bad"); // Cung Tật Ách
+
   // Thiên Tài: lấy cung Mệnh làm năm Tý, đếm thuận đến địa chi năm sinh.
   // Thiên Thọ: lấy cung Thân làm năm Tý, đếm thuận tương tự.
   // branchOfYear là index 0..11 (Tý -> Hợi), không phải năm xem hạn.
