@@ -13,8 +13,9 @@
 /* Prefer a fixed light palette even when the phone uses dark mode. */
 :root {
   color-scheme: only light !important;
-  --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
-    Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-ios:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --bg: #f3f3f0;
   --paper: #fff;
   --text: #17231f;
@@ -851,6 +852,12 @@ select:focus-visible,
 .palace-annual-wrap {
   border-top: 1px dashed #16161680;
   padding-top: 6px;
+}
+/* Ghim nhom sao luu xuong sat tren vach Dai van trong moi cung.
+   Phan khoang trong se nam o PHIA TREN nhom sao luu; khi co them sao,
+   cac dong sao phat trien tu duoi len, khong doi thu tu hien thi. */
+.palace-stars > .palace-annual-wrap {
+  margin-top: auto;
 }
 .star-group--cycles {
   gap: 3px 8px;
