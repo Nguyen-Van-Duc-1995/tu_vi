@@ -912,7 +912,7 @@ export default function Home() {
             <span>微</span>
           </div>
           <div>
-            <span className="eyebrow">TỬ VI ĐẨU SỐ · NAM PHÁI</span>
+            <span className="eyebrow">TỬ VI ĐẨU SỐ · Tân Luận</span>
             <h1>
               Lập lá số Tử Vi <span className="heading-flourish">✧</span>
             </h1>
@@ -1327,7 +1327,7 @@ export default function Home() {
                         <span>✦</span>
                       </div>
                       <div className="center-eyebrow">
-                        TỬ VI ĐẨU SỐ · TAM HỢP NAM PHÁI
+                        TỬ VI ĐẨU SỐ · TAM HỢP Tân Luận
                       </div>
                       <h2>{chart.name}</h2>
                       <p className="center-subtitle">

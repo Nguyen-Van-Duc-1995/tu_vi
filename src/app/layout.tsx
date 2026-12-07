@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const title = "Tử Vi - Lập Lá Số Tử Vi Đẩu Số Nam Phái";
+const title = "Tân Luận - Lập Lá Số Tử Vi Đẩu Số ";
 
 const description =
-  "Lập lá số Tử Vi Đẩu Số Nam Phái trực tuyến. " +
+  "Lập lá số Tử Vi Đẩu Số Tân Luận trực tuyến. " +
   "An sao tử vi, xem cung mệnh, đại hạn, lưu niên, " +
   "tam hợp và xung chiếu theo ngày giờ sinh.";
 
