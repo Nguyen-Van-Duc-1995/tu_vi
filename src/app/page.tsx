@@ -445,6 +445,104 @@ function FilterOption({
   );
 }
 
+/**
+ * Bát Quái trên địa bàn Tử Vi: chép nguyên vị trí quẻ từ ảnh tham chiếu.
+ * Chỉ phục vụ chú thích; KHÔNG làm thay đổi thuật toán an sao.
+ * Index trùng BRANCHES (Tý, Sửu, ..., Hợi).
+ */
+const BAT_QUAI_BY_BRANCH = [
+  { trigram: "Khảm", symbol: "☵", element: "thuy" }, // Tý
+  { trigram: "Cấn", symbol: "☶", element: "tho" }, // Sửu
+  { trigram: "Cấn", symbol: "☶", element: "tho" }, // Dần
+  { trigram: "Chấn", symbol: "☳", element: "moc" }, // Mão
+  { trigram: "Tốn", symbol: "☴", element: "moc" }, // Thìn
+  { trigram: "Tốn", symbol: "☴", element: "moc" }, // Tỵ
+  { trigram: "Ly", symbol: "☲", element: "hoa" }, // Ngọ
+  { trigram: "Khôn", symbol: "☷", element: "tho" }, // Mùi
+  { trigram: "Khôn", symbol: "☷", element: "tho" }, // Thân
+  { trigram: "Đoài", symbol: "☱", element: "kim" }, // Dậu
+  { trigram: "Cấn", symbol: "☶", element: "kim" }, // Tuất (màu xám theo ảnh)
+  { trigram: "Cấn", symbol: "☶", element: "kim" }, // Hợi (màu xám theo ảnh)
+] as const;
+
+function BatQuaiLegend() {
+  return (
+    <section className="bagua-legend" aria-labelledby="bagua-title">
+      <div className="bagua-legend__heading">
+        <span className="section-index">CHÚ THÍCH · BÁT QUÁI</span>
+        <h2 id="bagua-title">Bát Quái trên địa bàn Tử Vi</h2>
+        <p>
+          Sơ đồ địa chi, quẻ Bát Quái và Trung cung Thái cực theo ảnh tham khảo.
+        </p>
+      </div>
+      <div className="bagua-card">
+        <div className="bagua-card__direction">NAM</div>
+        <div
+          className="bagua-grid"
+          role="img"
+          aria-label="Bát Quái trên địa bàn Tử Vi, Nam ở trên, Bắc ở dưới, Đông bên trái, Tây bên phải"
+        >
+          {BOARD_POSITIONS.map(({ branch, row, col }) => {
+            const qua = BAT_QUAI_BY_BRANCH[branch];
+            return (
+              <div
+                key={branch}
+                className="bagua-cell"
+                data-element={qua.element}
+                style={{ gridRow: row, gridColumn: col }}
+              >
+                <strong className="bagua-cell__branch">
+                  {BRANCHES[branch]}
+                </strong>
+                <span className="bagua-cell__trigram">
+                  <span className="bagua-cell__symbol" aria-hidden="true">
+                    {qua.symbol}
+                  </span>
+                  {qua.trigram}
+                </span>
+              </div>
+            );
+          })}
+          <div
+            className="bagua-center"
+            style={{ gridRow: "2 / span 2", gridColumn: "2 / span 2" }}
+          >
+            <span className="bagua-center__north">Nam</span>
+            <div className="bagua-center__middle">
+              <span>Đông</span>
+              <svg
+                className="bagua-center__taiji"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-label="Thái cực âm dương"
+              >
+                <circle cx="60" cy="60" r="58" fill="#f7f7f7" />
+                <path
+                  d="M60 2 A58 58 0 0 1 60 118 A29 29 0 0 0 60 60 A29 29 0 0 1 60 2 Z"
+                  transform="translate(0 120) scale(1 -1)"
+                  fill="#171819"
+                />
+                <circle cx="60" cy="31" r="8" fill="#171819" />
+                <circle cx="60" cy="89" r="8" fill="#f7f7f7" />
+              </svg>
+              <span>Tây</span>
+            </div>
+            <div className="bagua-center__bottom">
+              <span>Bắc</span>
+              <strong>TRUNG CUNG</strong>
+              <span>Thái cực</span>
+            </div>
+          </div>
+        </div>
+        <p className="bagua-card__note">
+          Phương Nam ở trên, phương Bắc ở dưới theo cách trình bày địa bàn Tử
+          Vi.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const [draft, setDraft] = useState<BirthInput>(defaultInput);
   // Giu du lieu dang nhap o dang chuoi de co the xoa trang (khong tu nhay ve 0).
@@ -1568,6 +1666,8 @@ export default function Home() {
               </div>
             </section>
           )}
+
+          <BatQuaiLegend />
         </>
       )}
 
