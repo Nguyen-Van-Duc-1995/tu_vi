@@ -2047,6 +2047,53 @@ select:focus-visible,
   }
 }
 
+/* Bảo vệ ở mức trình duyệt: không thể chặn ảnh chụp màn hình từ hệ điều hành. */
+.bagua-card {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Watermark in ảnh chụp: không ngăn chụp, nhưng ghi dấu xuất xứ sơ đồ. */
+.bagua-grid {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Dấu nhận diện hai dòng trên sơ đồ: tên trường phái + tên miền nhỏ hơn. */
+.bagua-grid__watermark {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-26deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.27);
+  font-family: var(--font-ios);
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.bagua-grid__watermark strong {
+  font-size: clamp(12px, 2.4vw, 24px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.bagua-grid__watermark span {
+  font-size: clamp(9px, 1.3vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
 /* Added Bát Quái reference below the chart detail; the source styles above are unchanged. */
 .bagua-legend {
   margin-top: 18px;

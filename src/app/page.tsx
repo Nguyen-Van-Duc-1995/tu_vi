@@ -475,7 +475,12 @@ function BatQuaiLegend() {
           Sơ đồ địa chi, quẻ Bát Quái và Trung cung Thái cực theo ảnh tham khảo.
         </p>
       </div>
-      <div className="bagua-card">
+      <div
+        className="bagua-card"
+        onContextMenu={(event) => event.preventDefault()}
+        onDragStart={(event) => event.preventDefault()}
+        onCopy={(event) => event.preventDefault()}
+      >
         <div className="bagua-card__direction">NAM</div>
         <div
           className="bagua-grid"
@@ -532,6 +537,10 @@ function BatQuaiLegend() {
               <strong>TRUNG CUNG</strong>
               <span>Thái cực</span>
             </div>
+          </div>
+          <div className="bagua-grid__watermark" aria-hidden="true">
+            <strong>TỬ VI TÂN LUẬN</strong>
+            <span>tuvi.softsama.com</span>
           </div>
         </div>
         <p className="bagua-card__note">
