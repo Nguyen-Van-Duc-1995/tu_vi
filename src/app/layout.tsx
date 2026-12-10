@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const title = "Tân Luận - Lập Lá Số Tử Vi Đẩu Số ";
+const siteName = "Tử Vi Tân Luận";
+const siteUrl = "https://tuvi.softsama.com";
+
+const title = "Tân Luận - Lập Lá Số Tử Vi Đẩu Số";
 
 const description =
   "Lập lá số Tử Vi Đẩu Số Tân Luận trực tuyến. " +
@@ -9,15 +12,15 @@ const description =
   "tam hợp và xung chiếu theo ngày giờ sinh.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tuvi.softsama.com"),
+  metadataBase: new URL(siteUrl),
 
   title,
   description,
 
-  applicationName: "Tử Vi Softsama",
+  applicationName: siteName,
 
   alternates: {
-    canonical: "https://tuvi.softsama.com",
+    canonical: siteUrl,
   },
 
   robots: {
@@ -32,8 +35,8 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: "https://tuvi.softsama.com",
-    siteName: "Tử Vi Softsama",
+    url: siteUrl,
+    siteName,
     locale: "vi_VN",
     type: "website",
   },
@@ -52,12 +55,30 @@ export const viewport: Viewport = {
   themeColor: "#f3f3f0",
 };
 
+// Khai báo tên website cho Google
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  alternateName: ["Tân Luận", "Tử Vi Tân Luận"],
+  url: `${siteUrl}/`,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="vi" style={{ colorScheme: "only light" }}>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd),
+          }}
+        />
+
+        {children}
+      </body>
     </html>
   );
 }
