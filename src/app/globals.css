@@ -2327,3 +2327,51 @@ select:focus-visible,
     display: none !important;
   }
 }
+
+/* FIX: Chính tinh không bị bẻ giữa tên trong chế độ Toàn cảnh 12 cung.
+   Chỉ áp dụng cho điện thoại/tablet ở chế độ overview, KHÔNG ảnh hưởng
+   chính tinh desktop, phụ tinh, vòng sao, sao lưu hay chế độ Xem chi tiết. */
+@media screen and (max-width: 900px) {
+  /* cqw theo chiều rộng THỰC TẾ của vùng chứa chính tinh, không theo viewport. */
+  .chart-scroll--overview .palace-main-wrap {
+    container-type: inline-size;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .chart-scroll--overview .star-group--main .star--main {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+
+    /* Fallback cho trình duyệt cũ, trước khi áp dụng container units. */
+    font-size: min(var(--type-main), 2vw);
+    /* Sao dài tự thu nhỏ theo độ rộng của cung; không vượt cỡ chữ đã chọn. */
+    font-size: min(var(--type-main), 10cqw);
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Mobile overview: phu tinh nho hon chinh tinh thuc te khoang 1px.
+   Chinh tinh co the tu thu nho theo cqw, nen phu tinh cung dung chieu rong
+   cua cung thay vi chi so sanh hai bien font-size co dinh. */
+@media screen and (max-width: 900px) {
+  .chart-scroll--overview .palace-extra-wrap {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  .chart-scroll--overview .star-group--extra .star {
+    /* Fallback neu container query units khong duoc ho tro. */
+    font-size: min(var(--type-extra), calc(var(--type-main) - 1px));
+    font-size: min(
+      var(--type-extra),
+      calc(var(--type-main) - 1px),
+      calc(10cqw - 1px)
+    );
+  }
+}
