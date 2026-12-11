@@ -1012,7 +1012,7 @@ export default function Home() {
           : undefined
       }
     >
-      <header className="masthead">
+      <header className="masthead" style={{ flexWrap: "wrap" }}>
         <div className="masthead-identity">
           <div className="brand-mark" aria-hidden="true">
             <span>紫</span>
@@ -1028,9 +1028,33 @@ export default function Home() {
             </p>
           </div>
         </div>
-        <div className="masthead-badge">
+        <div
+          className="masthead-badge"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            marginLeft: "auto",
+            maxWidth: "100%",
+            whiteSpace: "normal",
+          }}
+        >
           <Icon name="compass" size={18} />
-          <span>12 địa chi cố định</span>
+          <a
+            href="/tuvi"
+            className="masthead-badge__link"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              color: "#185e4b",
+              fontSize: 12,
+              fontWeight: 700,
+              textDecoration: "underline",
+              textUnderlineOffset: 3,
+              whiteSpace: "normal",
+            }}
+          >
+            Tìm hiểu Tử Vi Đẩu Số
+          </a>
         </div>
       </header>
 
@@ -1185,6 +1209,7 @@ export default function Home() {
               required
             />
           </label>
+
           <div className="form-action">
             <button type="submit" className="submit-button">
               <Icon name="sparkles" size={18} />
@@ -1254,7 +1279,6 @@ export default function Home() {
                 </button>
               </div>
             </div>
-
             <div className="view-controls">
               <div className="view-controls__title">
                 <Icon name="sliders" size={17} />

@@ -2375,3 +2375,30 @@ select:focus-visible,
     );
   }
 }
+.masthead-badge__link {
+  display: inline-flex;
+  align-items: center;
+  color: #185e4b;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.masthead-badge__link:hover {
+  color: #0d4333;
+}
+
+/* Hiển thị cả trên điện thoại */
+@media (max-width: 740px) {
+  .masthead {
+    flex-wrap: wrap;
+  }
+
+  .masthead-badge {
+    display: inline-flex;
+    margin-left: auto;
+    padding: 8px 10px;
+  }
+}
