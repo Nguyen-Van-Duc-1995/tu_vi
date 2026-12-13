@@ -1,6 +1,6 @@
-# An Sao Tử Vi Nam Phái
+# An Sao Tử Vi Tân Luận
 
-> Công cụ lập lá số Tử Vi Đẩu Số Nam Phái
+> Công cụ lập lá số Tử Vi Đẩu Số Tân Luận
 > trực tuyến, hỗ trợ an sao, xác định cung Mệnh,
 > cung Thân, đại hạn và lưu niên.
 
@@ -10,7 +10,7 @@
 
 ## Features
 
-- Lập lá số Tử Vi Nam Phái trực tuyến.
+- Lập lá số Tử Vi Tân Luận trực tuyến.
 - An chính tinh và phụ tinh.
 - Xác định Miếu, Vượng, Đắc, Hãm.
 - Xác định 12 cung trên địa bàn cố định.
@@ -21,7 +21,7 @@
 ## Topics
 
 - Tử Vi Đẩu Số
-- Tử Vi Nam Phái
+- Tử Vi Tân Luận
 - Tử vi softsama
 - An sao Tử Vi
 - Lập lá số Tử Vi
