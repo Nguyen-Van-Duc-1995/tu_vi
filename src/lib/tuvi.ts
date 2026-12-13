@@ -341,6 +341,24 @@ const LOC_TON = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
 // Giáp Tỵ, Ất Ngọ, Bính Tý, Đinh Tỵ, Mậu Ngọ, Kỷ Thân,
 // Canh Dần, Tân Ngọ, Nhâm Dậu, Quý Tuất.
 const THIEN_TRU = [5, 6, 0, 5, 6, 8, 2, 6, 9, 10] as const;
+// Bo Quan Phuc (Thien Quan Quy Nhan, Thien Phuc Quy Nhan): an theo THIEN CAN
+// nam SINH AM LICH, khong theo nam xem van. Tra theo thu tu STEMS:
+// Giap, At, Binh, Dinh, Mau, Ky, Canh, Tan, Nham, Quy.
+// Gia tri la chi so BRANCHES (Ty=0, Suu=1, ..., Hoi=11).
+// Theo "Tu Vi Dau So Tan Bien", muc 8.24: Bo sao Quan Phuc.
+const THIEN_QUAN = [7, 4, 5, 2, 3, 9, 11, 9, 10, 6] as const;
+const THIEN_PHUC = [9, 8, 0, 11, 3, 2, 6, 5, 6, 5] as const;
+// Bộ Cô - Quả an theo ĐỊA CHI NĂM SINH ÂM LỊCH (không phải năm xem).
+// Chỉ số theo BRANCHES: Tý, Sửu, Dần, Mão, Thìn, Tỵ,
+// Ngọ, Mùi, Thân, Dậu, Tuất, Hợi.
+// Hợi/Tý/Sửu: Cô Dần, Quả Tuất; Dần/Mão/Thìn: Cô Tỵ, Quả Sửu;
+// Tỵ/Ngọ/Mùi: Cô Thân, Quả Thìn; Thân/Dậu/Tuất: Cô Hợi, Quả Mùi.
+const CO_THAN_THEO_CHI = [2, 2, 5, 5, 5, 8, 8, 8, 11, 11, 11, 2] as const;
+const QUA_TU_THEO_CHI = [10, 10, 1, 1, 1, 4, 4, 4, 7, 7, 7, 10] as const;
+// Phá Toái: theo nhóm chi năm sinh âm lịch, chỉ ở Tỵ (5), Dậu (9), Sửu (1).
+// Tý/Ngọ/Mão/Dậu -> Tỵ; Dần/Thân/Tỵ/Hợi -> Dậu;
+// Thìn/Tuất/Sửu/Mùi -> Sửu.
+const PHA_TOAI_THEO_CHI = [5, 1, 9, 5, 1, 9, 5, 1, 9, 5, 1, 9] as const;
 const THIEN_KHOI = [1, 0, 11, 11, 1, 0, 6, 6, 3, 3];
 const THIEN_VIET = [7, 8, 9, 9, 7, 8, 2, 2, 5, 5];
 const LUU_VAN_XUONG = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
@@ -531,12 +549,18 @@ export function createTuViChart(input: BirthInput): Chart {
   // Sao theo can nam sinh.
   // Thien Tru co dinh theo can nam sinh, khong theo nam xem han.
   add(THIEN_TRU[stemOfYear], "Thiên Trù", "good");
+  // Thien Quan va Thien Phuc thuoc bo Quan Phuc, xep vao nhom phu tinh tot.
+  add(THIEN_QUAN[stemOfYear], "Thiên Quan", "good");
+  add(THIEN_PHUC[stemOfYear], "Thiên Phúc", "good");
   const locTon = LOC_TON[stemOfYear];
   add(locTon, "Lộc Tồn", "good");
   add(locTon + 1, "Kình Dương", "bad");
   add(locTon - 1, "Đà La", "bad");
   // Quốc Ấn: từ Lộc Tồn đếm thuận đến cung thứ 9
   add(mod(locTon + 8), "Quốc Ấn", "good");
+  // Đường Phù: từ Lộc Tồn đếm nghịch đến cung thứ 8 (= thuận 5 cung).
+  // An theo thiên can năm sinh âm lịch, không đổi theo năm xem vận.
+  add(mod(locTon + 5), "Đường Phù", "good");
 
   // Vòng Lộc Tồn (Bác Sĩ): Bác Sĩ đồng cung với Lộc Tồn.
   // Dương nam, Âm nữ an thuận; Âm nam, Dương nữ an nghịch.
@@ -562,6 +586,10 @@ export function createTuViChart(input: BirthInput): Chart {
   add(THIEN_KHOI[stemOfYear], "Thiên Khôi", "good");
   add(THIEN_VIET[stemOfYear], "Thiên Việt", "good");
 
+  // Thiên Giải: tháng Giêng khởi tại Thân (index 8), đếm thuận từng cung.
+  // Dùng effectiveMonth để thống nhất quy ước tháng nhuận của ứng dụng.
+  add(mod(8 + effectiveMonth - 1), "Thiên Giải", "good");
+
   // Thiên Hình: tháng Giêng khởi tại Dậu (index 9), đếm thuận theo tháng âm.
   // Dùng effectiveMonth để thống nhất quy ước tháng nhuận của ứng dụng.
   add(mod(9 + effectiveMonth - 1), "Thiên Hình", "bad");
@@ -581,6 +609,12 @@ export function createTuViChart(input: BirthInput): Chart {
   add(huuBat, "Hữu Bật", "good");
   add(xuong, "Văn Xương", "good");
   add(khuc, "Văn Khúc", "good");
+  // Bộ Thai Cáo an theo GIỜ SINH: giờ Tý tại Ngọ (Thai Phụ),
+  // giờ Tý tại Dần (Phong Cáo), cùng đếm thuận đến giờ sinh.
+  // Tương đương: Thai Phụ cách Văn Khúc +2 cung, Phong Cáo -2 cung.
+  // BRANCHES: Tý=0, Dần=2, Thìn=4, Ngọ=6, ..., Hợi=11.
+  add(mod(khuc + 2), "Thai Phụ", "good");
+  add(mod(khuc - 2), "Phong Cáo", "good");
   add(mod(11 - hourIndex), "Địa Không", "bad");
   add(mod(11 + hourIndex), "Địa Kiếp", "bad");
 
@@ -591,11 +625,20 @@ export function createTuViChart(input: BirthInput): Chart {
   // Dần/Ngọ/Tuất -> Tuất; Tỵ/Dậu/Sửu -> Sửu; Hợi/Mão/Mùi -> Mùi.
   // Hoa Cái luôn nằm sau Thiên Mã 2 cung theo chiều thuận.
   add(mod(horse(branchOfYear) + 2), "Hoa Cái", "neutral");
+  // Cô Thần và Quả Tú an theo nhóm ba địa chi liên tiếp của năm sinh.
+  // Đây là sao cố định theo năm sinh, không tạo sao lưu theo năm đang xem.
+  add(CO_THAN_THEO_CHI[branchOfYear], "Cô Thần", "bad");
+  add(QUA_TU_THEO_CHI[branchOfYear], "Quả Tú", "bad");
+  // Phá Toái là phụ tinh hung, an cố định theo địa chi năm sinh âm lịch.
+  add(PHA_TOAI_THEO_CHI[branchOfYear], "Phá Toái", "bad");
   add(mod(3 - branchOfYear), "Hồng Loan", "good");
   add(mod(3 - branchOfYear + 6), "Thiên Hỷ", "good");
   add(kiepSat(branchOfYear), "Kiếp Sát", "bad");
   add(mod(4 + branchOfYear), "Long Trì", "good");
-  add(mod(10 - branchOfYear), "Phượng Các", "good");
+  // Giải Thần đồng cung Phượng Các: Tuất khởi Tý, đếm nghịch theo chi năm sinh.
+  const phuongCac = mod(10 - branchOfYear);
+  add(phuongCac, "Phượng Các", "good");
+  add(phuongCac, "Giải Thần", "good");
   add(mod(6 - branchOfYear), "Thiên Khốc", "bad");
   add(mod(6 + branchOfYear), "Thiên Hư", "bad");
   add(mod(9 + branchOfYear), "Thiên Đức", "good");
