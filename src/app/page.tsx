@@ -855,12 +855,21 @@ export default function Home() {
 
       const maxHeight = Math.max(1, Math.floor(window.innerHeight * 0.95));
       const rawScale = Math.min(1, maxHeight / (naturalHeight + 1));
+      // Khi bật Phi Tứ Hóa, mỗi cung có thêm bốn dòng. Không thu nhỏ
+      // toàn bộ địa bàn quá mức chỉ để ép nó vừa chiều cao màn hình:
+      // ưu tiên cỡ chữ dễ đọc và cho phép cuộn trang theo chiều dọc.
+      const readableScale = showPhiHoa ? Math.max(0.86, rawScale) : rawScale;
       // Tối đa 4 chữ số thập phân để chống render lặp do sai số hình học.
       const scale =
-        rawScale >= 0.9999 ? 1 : Math.round(rawScale * 10000) / 10000;
+        readableScale >= 0.9999 ? 1 : Math.round(readableScale * 10000) / 10000;
       const next = {
         scale,
-        height: scale < 1 ? maxHeight : naturalHeight,
+        height:
+          scale < 1
+            ? showPhiHoa
+              ? Math.ceil(naturalHeight * scale)
+              : maxHeight
+            : naturalHeight,
         visibleWidth: Math.round(naturalWidth * scale * 10) / 10,
       };
 
@@ -925,6 +934,7 @@ export default function Home() {
     showExtra,
     showCycles,
     showAnnual,
+    showPhiHoa,
   ]);
 
   useLayoutEffect(() => {
