@@ -1023,9 +1023,6 @@ export default function Home() {
             <h1>
               Lập lá số Tử Vi <span className="heading-flourish">✧</span>
             </h1>
-            <p>
-              An sao Tam Hợp phái · Địa chi cố định, màu ngũ hành theo ảnh mẫu
-            </p>
           </div>
         </div>
         <div
@@ -1064,7 +1061,6 @@ export default function Home() {
             <Icon name="calendar" size={20} />
           </div>
           <div className="section-heading__copy">
-            <span className="section-index">BƯỚC 01 / NHẬP DỮ LIỆU</span>
             <h2 id="form-title">Thông tin lập lá số</h2>
             <p>Điền ngày giờ sinh và năm cần xem để lập lá số.</p>
           </div>
@@ -1256,7 +1252,6 @@ export default function Home() {
           >
             <div className="result-heading">
               <div>
-                <span className="section-index">BƯỚC 02 / ĐỊA BÀN TỬ VI</span>
                 <h2 id="result-title">
                   Lá số <span>{chart.name}</span>
                 </h2>
