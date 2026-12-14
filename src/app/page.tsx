@@ -13,6 +13,8 @@ import {
 import {
   BOARD_POSITIONS,
   BRANCHES,
+  STEMS,
+  TU_HOA,
   createTuViChart,
   relatedPalaces,
   type BirthInput,
@@ -242,6 +244,63 @@ function StarGroup({
   );
 }
 
+/**
+ * Phi Tu Hoa theo CAN CUNG. Khong them sao vao du lieu sinh nien hay luu nien.
+ * Dung chung bang TU_HOA (Toan Thu) da duoc su dung boi tuvi.ts.
+ */
+type PhiHoaKind = "loc" | "quyen" | "khoa" | "ky";
+type PhiHoaResult = {
+  kind: PhiHoaKind;
+  label: string;
+  starName: string;
+  sourceBranch: number;
+  targetBranch: number | null;
+  targetHouse: string | null;
+  isSelfHoa: boolean;
+};
+
+const PHI_HOA_TYPES: ReadonlyArray<{
+  kind: PhiHoaKind;
+  label: string;
+  color: string;
+}> = [
+  { kind: "loc", label: "Hóa Lộc", color: "#167144" },
+  { kind: "quyen", label: "Hóa Quyền", color: "#9b5510" },
+  { kind: "khoa", label: "Hóa Khoa", color: "#235caa" },
+  { kind: "ky", label: "Hóa Kỵ", color: "#b52838" },
+];
+
+function calculatePhiHoa(
+  palaces: readonly Palace[],
+  sourceBranch: number,
+): PhiHoaResult[] {
+  const source = palaces[sourceBranch];
+  if (!source) return [];
+  const stemIndex = STEMS.indexOf(source.stem);
+  if (stemIndex < 0 || !TU_HOA[stemIndex]) return [];
+
+  // Vi tri sao goc khong doi theo can cung. Chi tim noi phi den.
+  const starLocations = new Map<string, number>();
+  for (const palace of palaces) {
+    for (const star of [...palace.main, ...palace.extra]) {
+      starLocations.set(star.name, palace.branchIndex);
+    }
+  }
+
+  return TU_HOA[stemIndex].map((starName, i) => {
+    const targetBranch = starLocations.get(starName) ?? null;
+    return {
+      kind: PHI_HOA_TYPES[i].kind,
+      label: PHI_HOA_TYPES[i].label,
+      starName,
+      sourceBranch,
+      targetBranch,
+      targetHouse: targetBranch === null ? null : palaces[targetBranch].house,
+      isSelfHoa: targetBranch === sourceBranch,
+    };
+  });
+}
+
 function PalaceCell({
   palace,
   row,
@@ -254,6 +313,8 @@ function PalaceCell({
   showExtra,
   showCycles,
   showAnnual,
+  showPhiHoa,
+  phiResults,
 }: {
   palace: Palace;
   row: number;
@@ -266,6 +327,8 @@ function PalaceCell({
   showExtra: boolean;
   showCycles: boolean;
   showAnnual: boolean;
+  showPhiHoa: boolean;
+  phiResults: PhiHoaResult[];
 }) {
   const style: CSSProperties = { gridRow: row, gridColumn: col };
   return (
@@ -326,6 +389,30 @@ function PalaceCell({
         {showCycles && palace.cycles.length > 0 && (
           <div className="palace-cycles-wrap" aria-label="Vòng sao">
             <StarGroup stars={palace.cycles} className="star-group--cycles" />
+          </div>
+        )}
+        {showPhiHoa && phiResults.length > 0 && (
+          <div
+            className="palace-phi-wrap"
+            aria-label={`Phi Tứ Hóa từ cung ${palace.house}`}
+          >
+            <div className="palace-phi-heading">PHI TỨ HÓA · {palace.stem}</div>
+            {phiResults.map((item) => (
+              <div
+                key={item.kind}
+                className={`palace-phi-line palace-phi-line--${item.kind}`}
+                title={`${palace.house} (${palace.stem}) phi ${item.label} theo sao ${item.starName} đến ${item.targetHouse ?? "cung chưa xác định"}${item.isSelfHoa ? " · Tự hóa" : ""}`}
+              >
+                <span className="palace-phi-kind">Phi {item.label}</span>
+                <span className="palace-phi-destination">
+                  <span aria-hidden="true" className="palace-phi-arrow">
+                    →
+                  </span>{" "}
+                  <strong>{item.targetHouse ?? "Chưa xác định"}</strong>
+                  {item.isSelfHoa && <small> (tự hóa)</small>}
+                </span>
+              </div>
+            ))}
           </div>
         )}
         {showAnnual && palace.annual.length > 0 && (
@@ -575,6 +662,8 @@ export default function Home() {
   const [showExtra, setShowExtra] = useState(true);
   const [showCycles, setShowCycles] = useState(true);
   const [showAnnual, setShowAnnual] = useState(true);
+  // Tuy chon. Moi lan mo trang, Phi Tu Hoa luon tat.
+  const [showPhiHoa, setShowPhiHoa] = useState(false);
   const [fontSize, setFontSize] = useState<"small" | "medium" | "large">(
     "medium",
   );
@@ -709,6 +798,17 @@ export default function Home() {
   const chosen =
     chart && activeBranch !== null ? chart.palaces[activeBranch] : null;
   const related = activeBranch !== null ? relatedPalaces(activeBranch) : null;
+  // Moi cung tu phi theo thien can cua CHINH cung do; 12 cung cung hien.
+  // Chi tinh va hien thi khi bat; mac dinh false, khong luu vao localStorage.
+  const phiHoaByPalace = useMemo(
+    () =>
+      showPhiHoa && chart
+        ? chart.palaces.map((palace) =>
+            calculatePhiHoa(chart.palaces, palace.branchIndex),
+          )
+        : [],
+    [showPhiHoa, chart],
+  );
   const boardRef = useRef<HTMLDivElement>(null);
   const chartFrameRef = useRef<HTMLDivElement>(null);
   // Chỉ dùng MỘT trạng thái cho tỷ lệ thu nhỏ và chiều rộng hiển thị.
@@ -997,6 +1097,7 @@ export default function Home() {
     setShowExtra(true);
     setShowCycles(true);
     setShowAnnual(true);
+    setShowPhiHoa(false);
     setFontSize("medium");
     setMobileView("overview");
   };
@@ -1300,6 +1401,11 @@ export default function Home() {
                   checked={showAnnual}
                   onChange={setShowAnnual}
                 />
+                <FilterOption
+                  label="Phi Tứ Hóa trên 12 cung"
+                  checked={showPhiHoa}
+                  onChange={setShowPhiHoa}
+                />
               </div>
               <div
                 className="font-controls"
@@ -1381,7 +1487,6 @@ export default function Home() {
                 </select>
               </label>
             </div>
-
             <div
               className="chart-fit"
               data-fitted={desktopFit !== null}
@@ -1438,6 +1543,8 @@ export default function Home() {
                         showExtra={showExtra}
                         showCycles={showCycles}
                         showAnnual={showAnnual}
+                        showPhiHoa={showPhiHoa}
+                        phiResults={phiHoaByPalace[branch] ?? []}
                       />
                     ))}
                     <PalaceConnections geometry={connectionGeometry} />

@@ -2402,3 +2402,115 @@ select:focus-visible,
     padding: 8px 10px;
   }
 }
+
+/* ==========================================================================
+   PHI TU HOA TREN 12 CUNG
+   Mac dinh tat trong page.tsx. Moi cung hien 4 huong PHI DI theo can cung.
+   Day KHONG PHAI sao Tứ Hóa năm sinh, không thay đổi sao gốc.
+   ========================================================================== */
+.palace-phi-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  border-top: 1px dashed rgba(24, 42, 34, 0.55);
+  padding-top: 7px;
+  margin-top: 2px;
+}
+.palace-phi-heading {
+  color: #23382e;
+  font-size: min(var(--type-meta), 11px);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.025em;
+}
+.palace-phi-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 4px;
+  min-width: 0;
+  padding: 3px 4px;
+  background: rgba(255, 255, 255, 0.7);
+  border-left: 3px solid var(--phi-accent);
+  font-size: min(var(--type-meta), 11px);
+  line-height: 1.35;
+}
+.palace-phi-line--loc {
+  --phi-accent: #12633d;
+}
+.palace-phi-line--quyen {
+  --phi-accent: #89500f;
+}
+.palace-phi-line--khoa {
+  --phi-accent: #20549c;
+}
+.palace-phi-line--ky {
+  --phi-accent: #a42134;
+}
+.palace-phi-kind {
+  color: var(--phi-accent);
+  font-weight: 900;
+  white-space: nowrap;
+}
+.palace-phi-destination {
+  color: #1b3027;
+  font-weight: 750;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.palace-phi-destination strong {
+  font-weight: 900;
+}
+.palace-phi-arrow {
+  color: var(--phi-accent);
+  font-weight: 900;
+}
+.palace-phi-destination small {
+  color: #6a2430;
+  font-size: 0.9em;
+  font-weight: 900;
+}
+/* Mobile overview: 4 cung tren 1 hang, uu tien hien DU bon ket qua. */
+@media screen and (max-width: 900px) {
+  .chart-scroll--overview .palace-phi-wrap {
+    gap: 2px;
+    padding-top: 3px;
+    margin-top: 0;
+  }
+  .chart-scroll--overview .palace-phi-heading {
+    font-size: 7px;
+    letter-spacing: -0.02em;
+  }
+  .chart-scroll--overview .palace-phi-line {
+    display: block;
+    padding: 2px 2px;
+    border-left-width: 2px;
+    font-size: 7px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .chart-scroll--overview .palace-phi-kind {
+    display: block;
+    font-size: 7px;
+    white-space: normal;
+  }
+  .chart-scroll--overview .palace-phi-destination {
+    display: block;
+    font-size: 7px;
+  }
+}
+/* Print keeps the full board, including Phi Hoa when it is switched on. */
+@media print {
+  .palace-phi-wrap {
+    gap: 2px;
+    padding-top: 2px;
+  }
+  .palace-phi-line {
+    font-size: 7px;
+    padding: 1px 2px;
+  }
+  .palace-phi-heading {
+    font-size: 7px;
+  }
+}
